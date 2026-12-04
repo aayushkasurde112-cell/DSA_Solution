@@ -43,7 +43,7 @@ jobs:
           sig_base = f'{rand}/user.status?{query}#{api_secret}'
           api_sig = rand + hashlib.sha512(sig_base.encode()).hexdigest()
 
-          url = f'https://codeforces.com?{query}&apiSig={api_sig}'
+          url = f'https://codeforces.com/api/user.status?{query}&apiSig={api_sig}'
           resp = requests.get(url, impersonate='chrome', allow_redirects=False, headers={'Accept': 'application/json'})
           data = resp.json()
 
@@ -202,3 +202,4 @@ jobs:
               short_t = t[:18] + '..' if len(t) > 20 else t
               svg_st.append(f'<text x="{x0}" y="{y + 11}" class="lbl">{short_t}</text>')
               svg_st.append(f'<rect x="{x0 + 118}" y="{y}" width="{bar_w}" height="14" rx="3" fill="#2ea043"/>')
+          EOF
