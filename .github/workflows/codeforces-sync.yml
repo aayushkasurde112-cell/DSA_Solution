@@ -41,7 +41,7 @@ jobs:
           sig_base = f'{rand}/user.status?{query}#{api_secret}'
           api_sig = rand + hashlib.sha512(sig_base.encode()).hexdigest()
 
-          url = f'https://codeforces.com?{query}&apiSig={api_sig}'
+          url = f'https://codeforces.com/api/user.status?{query}&apiSig={api_sig}'
           resp = requests.get(url, impersonate='chrome')
           try:
               data = resp.json()
