@@ -17,6 +17,9 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Install curl_cffi
+        run: pip install -q curl_cffi
+
       - name: Fetch Solutions and Update README
         env:
           CF_HANDLE: ${{ secrets.CF_HANDLE }}
@@ -24,7 +27,8 @@ jobs:
           CF_API_SECRET: ${{ secrets.CF_API_SECRET }}
         run: |
           python -c "
-          import os, time, random, hashlib, urllib.parse, urllib.request, json, re, base64
+          import os, time, random, hashlib, urllib.parse, json, re, base64
+          from curl_cffi import requests
 
           handle = os.environ['CF_HANDLE'].strip()
           api_key = os.environ['CF_API_KEY'].strip()
@@ -38,8 +42,17 @@ jobs:
           api_sig = rand + hashlib.sha512(sig_base.encode()).hexdigest()
 
           url = f'https://codeforces.com?{query}&apiSig={api_sig}'
-          req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15'})
-          data = json.loads(urllib.request.urlopen(req).read().decode())
+          resp = requests.get(url, impersonate='chrome')
+          try:
+              data = resp.json()
+          except Exception:
+              print('Status:', resp.status_code)
+              print('Response preview:', resp.text[:500])
+              raise
+
+          if data.get('status') != 'OK':
+              print('Codeforces API error:', data)
+              raise SystemExit(1)
 
           ext_map = {'C++': 'cpp', 'GNU C': 'c', 'Python': 'py', 'PyPy': 'py', 'Java': 'java', 'Kotlin': 'kt', 'Rust': 'rs', 'Go': 'go', 'JavaScript': 'js'}
           os.makedirs('Codeforces', exist_ok=True)
