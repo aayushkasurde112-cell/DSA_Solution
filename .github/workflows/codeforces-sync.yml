@@ -1,0 +1,95 @@
+name: Sync Codeforces Solutions
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 18 * * *' # Runs automatically every night at 11:30 PM IST
+
+jobs:
+  sync-codeforces:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Fetch Solutions and Update README
+        env:
+          CF_HANDLE: ${{ secrets.CF_HANDLE }}
+          CF_API_KEY: ${{ secrets.CF_API_KEY }}
+          CF_API_SECRET: ${{ secrets.CF_API_SECRET }}
+        run: |
+          python -c "
+          import os, time, random, hashlib, urllib.parse, urllib.request, json, re, base64
+
+          handle = os.environ['CF_HANDLE']
+          api_key = os.environ['CF_API_KEY']
+          api_secret = os.environ['CF_API_SECRET']
+
+          rand = ''.join(random.choices('abcdefghijklmnopqrstuvwxyz0123456789', k=6))
+          now = int(time.time())
+          params = {'apiKey': api_key, 'handle': handle, 'time': str(now)}
+          query = '&'.join(f'{k}={urllib.parse.quote(v)}' for k, v in sorted(params.items()))
+          sig_base = f'{rand}/user.status?{query}#{api_secret}'
+          api_sig = rand + hashlib.sha512(sig_base.encode()).hexdigest()
+
+          url = f'https://codeforces.com?{query}&apiSig={api_sig}'
+          data = json.loads(urllib.request.urlopen(url).read().decode())
+
+          ext_map = {'C++': 'cpp', 'GNU C': 'c', 'Python': 'py', 'PyPy': 'py', 'Java': 'java', 'Kotlin': 'kt', 'Rust': 'rs', 'Go': 'go', 'JavaScript': 'js'}
+          os.makedirs('Codeforces', exist_ok=True)
+          solved = {}
+
+          for sub in reversed(data.get('result', [])):
+              if sub.get('verdict') == 'OK' and 'sourceBase64' in sub:
+                  code = base64.b64decode(sub['sourceBase64']).decode('utf-8', errors='replace')
+                  prob = sub['problem']
+                  cid = prob.get('contestId', 'gym')
+                  idx = prob.get('index', '')
+                  raw_name = prob.get('name', 'problem')
+                  clean_name = re.sub(r'[^a-zA-Z0-9_-]', '_', raw_name)
+                  lang = sub.get('programmingLanguage', '')
+                  ext = next((v for k, v in ext_map.items() if k in lang), 'txt')
+                  filepath = f'Codeforces/{cid}_{idx}_{clean_name}.{ext}'
+
+                  with open(filepath, 'w', encoding='utf-8') as f:
+                      f.write(code)
+
+                  problem_id = f'{cid}{idx}'
+                  cf_link = f'https://codeforces.com{cid}/problem/{idx}' if isinstance(cid, int) else f'https://codeforces.com{cid}/problem/{idx}'
+                  solved[problem_id] = {
+                      'id': problem_id,
+                      'name': raw_name,
+                      'cf_link': cf_link,
+                      'rating': prob.get('rating', 'Unrated'),
+                      'tags': ', '.join(prob.get('tags', [])),
+                      'file': filepath
+                  }
+
+          lines = [
+              f'# Codeforces Solutions ({handle})',
+              '',
+              f'**Total Unique Problems Solved:** {len(solved)}',
+              '',
+              '| Problem | Rating | Tags | Solution |',
+              '| :--- | :---: | :--- | :---: |'
+          ]
+
+          for item in reversed(list(solved.values())):
+              lines.append(f\"| [{item['id']} - {item['name']}]({item['cf_link']}) | {item['rating']} | {item['tags']} | [Code]({item['file']}) |\")
+
+          with open('README.md', 'w', encoding='utf-8') as f:
+              f.write('\n'.join(lines) + '\n')
+          "
+
+      - name: Commit and Push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@://github.com"
+          git add Codeforces/ README.md
+          git diff --staged --quiet || git commit -m "Sync Codeforces solutions & README"
+          git push
