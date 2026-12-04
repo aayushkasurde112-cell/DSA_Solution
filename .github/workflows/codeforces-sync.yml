@@ -36,7 +36,7 @@ jobs:
 
           rand = ''.join(random.choices('abcdefghijklmnopqrstuvwxyz0123456789', k=6))
           now = int(time.time())
-          params = {'apiKey': api_key, 'handle': handle, 'time': str(now)}
+          params = {'apiKey': api_key, 'handle': handle, 'includeSources': 'true', 'time': str(now)}
           query = '&'.join(f'{k}={urllib.parse.quote(v)}' for k, v in sorted(params.items()))
           sig_base = f'{rand}/user.status?{query}#{api_secret}'
           api_sig = rand + hashlib.sha512(sig_base.encode()).hexdigest()
