@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="110" viewBox="0 0 820 110" role="img" aria-labelledby="title desc">
+  <title id="title">Solved problems by rating and tag</title>
+  <desc id="desc">The rating and tag charts will be populated by the next sync.</desc>
+  <style>text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #57606a; font-size: 12px; }</style>
+  <rect x="0.5" y="0.5" width="819" height="109" rx="8" fill="none" stroke="#d0d7de"/>
+  <text x="24" y="58">Rating and tag charts will appear after the next Codeforces sync.</text>
+</svg>

@@ -1,6 +1,22 @@
-# Codeforces Solutions (aayushk_26)
+# Codeforces DSA Dashboard
 
-**Total Unique Problems Solved:** 34
+**Codeforces profile:** [aayushk_26](https://codeforces.com/profile/aayushk_26)
+
+| Unique problems solved | Activity | Current streak |
+| :---: | :---: | :---: |
+| 34 | Refreshes on the next sync | Refreshes on the next sync |
+
+## Activity
+
+<p align="center"><img src="assets/codeforces-activity.svg" alt="Codeforces accepted-submission activity heatmap" width="100%"></p>
+
+## Difficulty and tags
+
+<p align="center"><img src="assets/codeforces-stats.svg" alt="Solved problems by rating and tag" width="100%"></p>
+
+> The charts and live statistics are populated by the Codeforces sync. The full problem list is kept below for reference.
+
+<details><summary>Browse all 34 solved problems</summary>
 
 | Problem | Rating | Tags | Solution |
 | :--- | :---: | :--- | :---: |
@@ -38,3 +54,5 @@
 | [726083C - Sum of All Subarrays Separately (Hard)](https://codeforces.com726083/problem/C) | Unrated |  | [Code](Codeforces/726083_C_Sum_of_All_Subarrays_Separately__Hard_.py) |
 | [726083B - Sum of All Subarrays Separately (Easy)](https://codeforces.com726083/problem/B) | Unrated |  | [Code](Codeforces/726083_B_Sum_of_All_Subarrays_Separately__Easy_.py) |
 | [726083A - Print All Subarrays](https://codeforces.com726083/problem/A) | Unrated |  | [Code](Codeforces/726083_A_Print_All_Subarrays.py) |
+
+</details>
