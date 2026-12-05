@@ -3,203 +3,44 @@ name: Sync Codeforces Solutions
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 */6 * * *' # Runs automatically every 6 hours
+    - cron: '0 */6 * * *'
+
+concurrency:
+  group: codeforces-sync-main
+  cancel-in-progress: false
 
 jobs:
   sync-codeforces:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
     steps:
-      - name: Checkout repository
+      - name: Checkout main
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: Install curl_cffi
-        run: pip install -q curl_cffi
-
-      - name: Fetch Solutions and Build Dashboard
+      - name: Sync solved problems from Codeforces
         env:
           CF_HANDLE: ${{ secrets.CF_HANDLE }}
           CF_API_KEY: ${{ secrets.CF_API_KEY }}
           CF_API_SECRET: ${{ secrets.CF_API_SECRET }}
+        run: python scripts/sync_codeforces.py
+
+      - name: Commit and push Codeforces updates
         run: |
-          python - << 'EOF'
-          import os, time, random, hashlib, urllib.parse, json, re, base64
-          from datetime import datetime, timezone, timedelta
-          from collections import Counter
-          from curl_cffi import requests
-
-          handle = os.environ['CF_HANDLE'].strip()
-          api_key = os.environ['CF_API_KEY'].strip()
-          api_secret = os.environ['CF_API_SECRET'].strip()
-
-          rand = ''.join(random.choices('abcdefghijklmnopqrstuvwxyz0123456789', k=6))
-          now = int(time.time())
-          params = {'apiKey': api_key, 'handle': handle, 'includeSources': 'true', 'time': str(now)}
-          query = '&'.join(f'{k}={urllib.parse.quote(v)}' for k, v in sorted(params.items()))
-          sig_base = f'{rand}/user.status?{query}#{api_secret}'
-          api_sig = rand + hashlib.sha512(sig_base.encode()).hexdigest()
-
-          url = f'https://codeforces.com/api/user.status?{query}&apiSig={api_sig}'
-          resp = requests.get(url, impersonate='chrome', allow_redirects=False, headers={'Accept': 'application/json'})
-          data = resp.json()
-
-          if data.get('status') != 'OK':
-              print('Codeforces API error:', data)
-              raise SystemExit(1)
-
-          ext_map = {'C++': 'cpp', 'GNU C': 'c', 'Python': 'py', 'PyPy': 'py', 'Java': 'java', 'Kotlin': 'kt', 'Rust': 'rs', 'Go': 'go', 'JavaScript': 'js'}
-          os.makedirs('Codeforces', exist_ok=True)
-          os.makedirs('assets', exist_ok=True)
-
-          ist = timezone(timedelta(hours=5, minutes=30))
-          solved = {}
-          daily_counts = Counter()
-          lang_counts = Counter()
-
-          for sub in reversed(data.get('result', [])):
-              if sub.get('verdict') == 'OK':
-                  prob = sub['problem']
-                  cid = prob.get('contestId', 'gym')
-                  idx = prob.get('index', '')
-                  problem_id = f'{cid}{idx}'
-
-                  ts = sub.get('creationTimeSeconds', 0)
-                  if ts:
-                      day_str = datetime.fromtimestamp(ts, tz=ist).strftime('%Y-%m-%d')
-                      daily_counts[day_str] += 1
-
-                  if 'sourceBase64' in sub:
-                      code = base64.b64decode(sub['sourceBase64']).decode('utf-8', errors='replace')
-                      raw_name = prob.get('name', 'problem')
-                      clean_name = re.sub(r'[^a-zA-Z0-9_-]', '_', raw_name)
-                      lang = sub.get('programmingLanguage', '')
-                      ext = next((v for k, v in ext_map.items() if k in lang), 'txt')
-                      filepath = f'Codeforces/{cid}_{idx}_{clean_name}.{ext}'
-
-                      with open(filepath, 'w', encoding='utf-8') as f:
-                          f.write(code)
-
-                      cf_link = f'https://codeforces.com{cid}/problem/{idx}' if isinstance(cid, int) else f'https://codeforces.com{cid}/problem/{idx}'
-                      solved[problem_id] = {
-                          'id': problem_id,
-                          'name': raw_name,
-                          'cf_link': cf_link,
-                          'rating': prob.get('rating', 'Unrated'),
-                          'tags': prob.get('tags', []),
-                          'lang': ext.upper(),
-                          'file': filepath
-                      }
-
-          for item in solved.values():
-              lang_counts[item['lang']] += 1
-
-          # Calculate Streaks
-          today = datetime.now(tz=ist).date()
-          active_dates = sorted(datetime.strptime(d, '%Y-%m-%d').date() for d in daily_counts)
-          max_streak = cur_streak = temp_streak = 0
-          prev_d = None
-          for d in active_dates:
-              if prev_d and (d - prev_d).days == 1:
-                  temp_streak += 1
-              else:
-                  temp_streak = 1
-              max_streak = max(max_streak, temp_streak)
-              prev_d = d
-
-          if active_dates and (today - active_dates[-1]).days <= 1:
-              cur_streak = temp_streak
-
-          # 1. Generate 52-Week Activity Heatmap SVG
-          start_date = today - timedelta(days=364)
-          start_date -= timedelta(days=(start_date.weekday() + 1) % 7) # Align to Sunday
-          weeks = ((today - start_date).days // 7) + 1
-          cell, gap = 11, 3
-          width = weeks * (cell + gap) + 45
-          height = 7 * (cell + gap) + 42
-
-          svg_hm = [
-              f'<svg xmlns="http://w3.org" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
-              '<style>text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8b949e; font-size: 10px; }</style>',
-              f'<rect x="0.5" y="0.5" width="{width-1}" height="{height-1}" rx="8" fill="none" stroke="rgba(139,148,158,0.25)"/>'
-          ]
-
-          last_month = ''
-          for w in range(weeks):
-              col_date = start_date + timedelta(days=w * 7)
-              m_label = col_date.strftime('%b')
-              if m_label != last_month and w < weeks - 2:
-                  svg_hm.append(f'<text x="{32 + w * (cell + gap)}" y="16">{m_label}</text>')
-                  last_month = m_label
-              for d in range(7):
-                  cur_d = col_date + timedelta(days=d)
-                  if cur_d > today:
-                      continue
-                  cnt = daily_counts.get(cur_d.strftime('%Y-%m-%d'), 0)
-                  color = 'rgba(139,148,158,0.16)' if cnt == 0 else ('#9be9a8' if cnt == 1 else ('#40c463' if cnt <= 3 else ('#30a14e' if cnt <= 5 else '#216e39')))
-                  x = 32 + w * (cell + gap)
-                  y = 22 + d * (cell + gap)
-                  svg_hm.append(f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="2" fill="{color}"><title>{cur_d}: {cnt} accepted</title></rect>')
-
-          for idx_d, lbl in [(1, 'Mon'), (3, 'Wed'), (5, 'Fri')]:
-              svg_hm.append(f'<text x="8" y="{30 + idx_d * (cell + gap)}">{lbl}</text>')
-
-          legend_x = width - 115
-          legend_y = height - 12
-          svg_hm.append(f'<text x="{legend_x - 28}" y="{legend_y + 9}">Less</text>')
-          for i, c in enumerate(['rgba(139,148,158,0.16)', '#9be9a8', '#40c463', '#30a14e', '#216e39']):
-              svg_hm.append(f'<rect x="{legend_x + i * 13}" y="{legend_y}" width="10" height="10" rx="2" fill="{c}"/>')
-          svg_hm.append(f'<text x="{legend_x + 68}" y="{legend_y + 9}">More</text>')
-          svg_hm.append('</svg>')
-
-          with open('assets/heatmap.svg', 'w', encoding='utf-8') as f:
-              f.write('\n'.join(svg_hm))
-
-          # 2. Generate Rating & Top Tags Dashboard SVG
-          rating_counts = Counter(item['rating'] for item in solved.values())
-          tag_counts = Counter(t for item in solved.values() for t in item['tags'])
-
-          def rating_color(r):
-              if not isinstance(r, int): return '#8b949e'
-              if r < 1200: return '#808080'
-              if r < 1400: return '#00a800'
-              if r < 1600: return '#03a89e'
-              if r < 1900: return '#3b82f6'
-              if r < 2100: return '#aa00aa'
-              if r < 2400: return '#ff8c00'
-              return '#ff0000'
-
-          sorted_ratings = sorted(rating_counts.items(), key=lambda x: (x[0] if isinstance(x[0], int) else 9999))[:8]
-          top_tags = tag_counts.most_common(8)
-          rows = max(len(sorted_ratings), len(top_tags), 1)
-          st_h = rows * 24 + 48
-
-          svg_st = [
-              f'<svg xmlns="http://w3.org" width="{width}" height="{st_h}" viewBox="0 0 {width} {st_h}">',
-              '<style>.title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #8b949e; font-size: 12px; font-weight: 600; } .lbl { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #8b949e; font-size: 11px; }</style>',
-              f'<rect x="0.5" y="0.5" width="{width-1}" height="{st_h-1}" rx="8" fill="none" stroke="rgba(139,148,158,0.25)"/>',
-              '<text x="16" y="24" class="title">PROBLEMS BY RATING</text>',
-              f'<text x="{width//2 + 16}" y="24" class="title">TOP PROBLEM TAGS</text>',
-              f'<line x1="{width//2}" y1="12" x2="{width//2}" y2="{st_h-12}" stroke="rgba(139,148,158,0.2)"/>'
-          ]
-
-          max_r = max((c for _, c in sorted_ratings), default=1)
-          for i, (r, c) in enumerate(sorted_ratings):
-              y = 38 + i * 24
-              bar_w = max(6, int((c / max_r) * (width // 2 - 115)))
-              svg_st.append(f'<text x="16" y="{y + 11}" class="lbl">{r}</text>')
-              svg_st.append(f'<rect x="72" y="{y}" width="{bar_w}" height="14" rx="3" fill="{rating_color(r)}"/>')
-              svg_st.append(f'<text x="{78 + bar_w}" y="{y + 11}" class="lbl">{c}</text>')
-
-          max_t = max((c for _, c in top_tags), default=1)
-          for i, (t, c) in enumerate(top_tags):
-              y = 38 + i * 24
-              x0 = width // 2 + 16
-              bar_w = max(6, int((c / max_t) * (width // 2 - 165)))
-              short_t = t[:18] + '..' if len(t) > 20 else t
-              svg_st.append(f'<text x="{x0}" y="{y + 11}" class="lbl">{short_t}</text>')
-              svg_st.append(f'<rect x="{x0 + 118}" y="{y}" width="{bar_w}" height="14" rx="3" fill="#2ea043"/>')
-          EOF
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md Codeforces
+          if git diff --cached --quiet; then
+            echo "No Codeforces updates to commit."
+          else
+            git commit -m "Sync Codeforces solutions"
+            git push origin HEAD:refs/heads/main
+          fi
