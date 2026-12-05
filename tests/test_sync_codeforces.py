@@ -1,6 +1,7 @@
 import base64
 import json
 import unittest
+from datetime import date, datetime, timezone
 from unittest.mock import patch
 
 import scripts.sync_codeforces as sync_codeforces
@@ -56,14 +57,66 @@ class CodeforcesSyncTests(unittest.TestCase):
                 "tags": ["math"],
                 "timestamp": 20,
                 "file": None,
+                "language": "C++",
             }
         }
+        submissions = [
+            {
+                "verdict": "OK",
+                "creationTimeSeconds": int(
+                    datetime(2024, 1, 1, 12, tzinfo=timezone.utc).timestamp()
+                ),
+            },
+            {
+                "verdict": "WRONG_ANSWER",
+                "creationTimeSeconds": int(
+                    datetime(2024, 1, 2, 12, tzinfo=timezone.utc).timestamp()
+                ),
+            },
+        ]
 
-        readme = sync_codeforces.render_readme("handle", solved)
+        readme = sync_codeforces.render_readme(
+            "handle", solved, submissions, today=date(2024, 1, 2)
+        )
 
-        self.assertIn("**Total Unique Problems Solved:** 1", readme)
+        self.assertIn("| 1 | 1 | 1 | 1 days |", readme)
         self.assertIn("[10A - A \\| Problem](https://codeforces.com/contest/10/problem/A)", readme)
         self.assertIn("| 800 | math | - |", readme)
+        self.assertIn("assets/codeforces-activity.svg", readme)
+        self.assertIn("assets/codeforces-stats.svg", readme)
+        self.assertIn("<details><summary>Browse all 1 solved problems</summary>", readme)
+        self.assertIn("**Languages:** C++ (1)", readme)
+
+    def test_activity_heatmap_counts_accepted_submissions_by_local_day(self):
+        submissions = [
+            {
+                "verdict": "OK",
+                "creationTimeSeconds": int(
+                    datetime(2024, 1, 1, 20, tzinfo=timezone.utc).timestamp()
+                ),
+            },
+            {
+                "verdict": "OK",
+                "creationTimeSeconds": int(
+                    datetime(2024, 1, 1, 22, tzinfo=timezone.utc).timestamp()
+                ),
+            },
+            {
+                "verdict": "WRONG_ANSWER",
+                "creationTimeSeconds": int(
+                    datetime(2024, 1, 1, 22, tzinfo=timezone.utc).timestamp()
+                ),
+            },
+        ]
+
+        activity = sync_codeforces.collect_activity(submissions)
+        svg = sync_codeforces.render_activity_heatmap(
+            activity, today=date(2024, 1, 3)
+        )
+
+        self.assertEqual(activity, {date(2024, 1, 2): 2})
+        self.assertIn("2024-01-02: 2 accepted", svg)
+        self.assertIn("http://www.w3.org/2000/svg", svg)
 
     @patch("scripts.sync_codeforces.urllib.request.urlopen")
     def test_fetch_all_submissions_reads_multiple_pages(self, mock_urlopen):
