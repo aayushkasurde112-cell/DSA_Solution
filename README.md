@@ -2,19 +2,28 @@
 
 **Codeforces profile:** [aayushk_26](https://codeforces.com/profile/aayushk_26)
 
-| Unique problems solved | Activity | Current streak |
-| :---: | :---: | :---: |
-| 41 | Refreshes on the next sync | Refreshes on the next sync |
-
-## Activity
+| Unique problems solved | Accepted submissions | Active days (365d) | Current streak |
+| :---: | :---: | :---: | :---: |
+| 41 | 42 | 13 | 2 days |
 
 <p align="center"><img src="assets/codeforces-activity.svg" alt="Codeforces accepted-submission activity heatmap" width="100%"></p>
 
-## Difficulty and tags
-
 <p align="center"><img src="assets/codeforces-stats.svg" alt="Solved problems by rating and tag" width="100%"></p>
 
-> The charts and live statistics are populated by the Codeforces sync. The full problem list is kept below for reference.
+**Languages:** C++23 (GCC 14-64, msys2) (19), Python 3 (19), PyPy 3-64 (3)
+
+## Recent solves
+
+| Problem | Rating | Tags | Solution |
+| :--- | :---: | :--- | :---: |
+| [728252L - Odd Occurence Queries](https://codeforces.com/gym/728252/problem/L) | Unrated |  | [Code](Codeforces/728252_L_Odd_Occurence_Queries.cpp) |
+| [728252K - Atleast Twice Queries](https://codeforces.com/gym/728252/problem/K) | Unrated |  | [Code](Codeforces/728252_K_Atleast_Twice_Queries.cpp) |
+| [728252J - Frequency Queries](https://codeforces.com/gym/728252/problem/J) | Unrated |  | [Code](Codeforces/728252_J_Frequency_Queries.cpp) |
+| [728252I - Element Queries](https://codeforces.com/gym/728252/problem/I) | Unrated |  | [Code](Codeforces/728252_I_Element_Queries.cpp) |
+| [728252H - Unique Queries](https://codeforces.com/gym/728252/problem/H) | Unrated |  | [Code](Codeforces/728252_H_Unique_Queries.cpp) |
+| [728252G - First Non-Repeating Character](https://codeforces.com/gym/728252/problem/G) | Unrated |  | [Code](Codeforces/728252_G_First_Non-Repeating_Character.cpp) |
+| [728252F - Count Occurences](https://codeforces.com/gym/728252/problem/F) | Unrated |  | [Code](Codeforces/728252_F_Count_Occurences.cpp) |
+| [728252E - Array Duplicates](https://codeforces.com/gym/728252/problem/E) | Unrated |  | [Code](Codeforces/728252_E_Array_Duplicates.cpp) |
 
 <details><summary>Browse all 41 solved problems</summary>
 
