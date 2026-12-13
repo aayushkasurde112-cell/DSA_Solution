@@ -4,28 +4,35 @@
 
 | Unique problems solved | Accepted submissions | Active days (365d) | Current streak |
 | :---: | :---: | :---: | :---: |
-| 44 | 45 | 14 | 1 days |
+| 48 | 49 | 14 | 1 days |
 
+<p align="center"><img src="assets/codeforces-activity.svg" alt="Codeforces accepted-submission activity heatmap" width="100%"></p>
 
-**Languages:** C++23 (GCC 14-64, msys2) (22), Python 3 (19), PyPy 3-64 (3)
+<p align="center"><img src="assets/codeforces-stats.svg" alt="Solved problems by rating and tag" width="100%"></p>
+
+**Languages:** C++23 (GCC 14-64, msys2) (26), Python 3 (19), PyPy 3-64 (3)
 
 ## Recent solves
 
 | Problem | Rating | Tags | Solution |
 | :--- | :---: | :--- | :---: |
+| [698784D - Maximum Balanced Window](https://codeforces.com/gym/698784/problem/D) | Unrated |  | [Code](Codeforces/698784_D_Maximum_Balanced_Window.cpp) |
+| [698784E - Subarray with Most Primes](https://codeforces.com/gym/698784/problem/E) | Unrated |  | [Code](Codeforces/698784_E_Subarray_with_Most_Primes.cpp) |
+| [698784F - Count Good Numbers](https://codeforces.com/gym/698784/problem/F) | Unrated |  | [Code](Codeforces/698784_F_Count_Good_Numbers.cpp) |
+| [698784G - Count Number of Distinct Integers](https://codeforces.com/gym/698784/problem/G) | Unrated |  | [Code](Codeforces/698784_G_Count_Number_of_Distinct_Integers.cpp) |
 | [698784C - Good Subarrays](https://codeforces.com/gym/698784/problem/C) | Unrated |  | [Code](Codeforces/698784_C_Good_Subarrays.cpp) |
 | [698784B - Count Vowels](https://codeforces.com/gym/698784/problem/B) | Unrated |  | [Code](Codeforces/698784_B_Count_Vowels.cpp) |
 | [698784A - Max Subarray Sum of Size K](https://codeforces.com/gym/698784/problem/A) | Unrated |  | [Code](Codeforces/698784_A_Max_Subarray_Sum_of_Size_K.cpp) |
 | [728252L - Odd Occurence Queries](https://codeforces.com/gym/728252/problem/L) | Unrated |  | [Code](Codeforces/728252_L_Odd_Occurence_Queries.cpp) |
-| [728252K - Atleast Twice Queries](https://codeforces.com/gym/728252/problem/K) | Unrated |  | [Code](Codeforces/728252_K_Atleast_Twice_Queries.cpp) |
-| [728252J - Frequency Queries](https://codeforces.com/gym/728252/problem/J) | Unrated |  | [Code](Codeforces/728252_J_Frequency_Queries.cpp) |
-| [728252I - Element Queries](https://codeforces.com/gym/728252/problem/I) | Unrated |  | [Code](Codeforces/728252_I_Element_Queries.cpp) |
-| [728252H - Unique Queries](https://codeforces.com/gym/728252/problem/H) | Unrated |  | [Code](Codeforces/728252_H_Unique_Queries.cpp) |
 
-<details><summary>Browse all 44 solved problems</summary>
+<details><summary>Browse all 48 solved problems</summary>
 
 | Problem | Rating | Tags | Solution |
 | :--- | :---: | :--- | :---: |
+| [698784D - Maximum Balanced Window](https://codeforces.com/gym/698784/problem/D) | Unrated |  | [Code](Codeforces/698784_D_Maximum_Balanced_Window.cpp) |
+| [698784E - Subarray with Most Primes](https://codeforces.com/gym/698784/problem/E) | Unrated |  | [Code](Codeforces/698784_E_Subarray_with_Most_Primes.cpp) |
+| [698784F - Count Good Numbers](https://codeforces.com/gym/698784/problem/F) | Unrated |  | [Code](Codeforces/698784_F_Count_Good_Numbers.cpp) |
+| [698784G - Count Number of Distinct Integers](https://codeforces.com/gym/698784/problem/G) | Unrated |  | [Code](Codeforces/698784_G_Count_Number_of_Distinct_Integers.cpp) |
 | [698784C - Good Subarrays](https://codeforces.com/gym/698784/problem/C) | Unrated |  | [Code](Codeforces/698784_C_Good_Subarrays.cpp) |
 | [698784B - Count Vowels](https://codeforces.com/gym/698784/problem/B) | Unrated |  | [Code](Codeforces/698784_B_Count_Vowels.cpp) |
 | [698784A - Max Subarray Sum of Size K](https://codeforces.com/gym/698784/problem/A) | Unrated |  | [Code](Codeforces/698784_A_Max_Subarray_Sum_of_Size_K.cpp) |
