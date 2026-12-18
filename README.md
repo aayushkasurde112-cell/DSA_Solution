@@ -4,28 +4,35 @@
 
 | Unique problems solved | Accepted submissions | Active days (365d) | Current streak |
 | :---: | :---: | :---: | :---: |
-| 55 | 56 | 15 | 1 days |
+| 59 | 60 | 15 | 1 days |
 
+<p align="center"><img src="assets/codeforces-activity.svg" alt="Codeforces accepted-submission activity heatmap" width="100%"></p>
 
-**Languages:** C++23 (GCC 14-64, msys2) (33), Python 3 (19), PyPy 3-64 (3)
+<p align="center"><img src="assets/codeforces-stats.svg" alt="Solved problems by rating and tag" width="100%"></p>
+
+**Languages:** C++23 (GCC 14-64, msys2) (37), Python 3 (19), PyPy 3-64 (3)
 
 ## Recent solves
 
 | Problem | Rating | Tags | Solution |
 | :--- | :---: | :--- | :---: |
+| [729595K - Frequency of Element b/w X and Y](https://codeforces.com/gym/729595/problem/K) | Unrated |  | [Code](Codeforces/729595_K_Frequency_of_Element_b_w_X_and_Y.cpp) |
+| [729595J - Frequency of Element >= X](https://codeforces.com/gym/729595/problem/J) | Unrated |  | [Code](Codeforces/729595_J_Frequency_of_Element____X.cpp) |
+| [729595I - Largest Element <= X](https://codeforces.com/gym/729595/problem/I) | Unrated |  | [Code](Codeforces/729595_I_Largest_Element____X.cpp) |
+| [729595H - Smallest Element >= X](https://codeforces.com/gym/729595/problem/H) | Unrated |  | [Code](Codeforces/729595_H_Smallest_Element____X.cpp) |
 | [729595G - Last True](https://codeforces.com/gym/729595/problem/G) | Unrated |  | [Code](Codeforces/729595_G_Last_True.cpp) |
 | [729595F - First True](https://codeforces.com/gym/729595/problem/F) | Unrated |  | [Code](Codeforces/729595_F_First_True.cpp) |
 | [729595E - Frequency of Element](https://codeforces.com/gym/729595/problem/E) | Unrated |  | [Code](Codeforces/729595_E_Frequency_of_Element.cpp) |
 | [729595D - First and Last Occurence](https://codeforces.com/gym/729595/problem/D) | Unrated |  | [Code](Codeforces/729595_D_First_and_Last_Occurence.cpp) |
-| [729595C - Binary Search (Strings)](https://codeforces.com/gym/729595/problem/C) | Unrated |  | [Code](Codeforces/729595_C_Binary_Search__Strings_.cpp) |
-| [729595B - Search Queries - II](https://codeforces.com/gym/729595/problem/B) | Unrated |  | [Code](Codeforces/729595_B_Search_Queries_-_II.cpp) |
-| [729595A - Search Queries](https://codeforces.com/gym/729595/problem/A) | Unrated |  | [Code](Codeforces/729595_A_Search_Queries.cpp) |
-| [698784D - Maximum Balanced Window](https://codeforces.com/gym/698784/problem/D) | Unrated |  | [Code](Codeforces/698784_D_Maximum_Balanced_Window.cpp) |
 
-<details><summary>Browse all 55 solved problems</summary>
+<details><summary>Browse all 59 solved problems</summary>
 
 | Problem | Rating | Tags | Solution |
 | :--- | :---: | :--- | :---: |
+| [729595K - Frequency of Element b/w X and Y](https://codeforces.com/gym/729595/problem/K) | Unrated |  | [Code](Codeforces/729595_K_Frequency_of_Element_b_w_X_and_Y.cpp) |
+| [729595J - Frequency of Element >= X](https://codeforces.com/gym/729595/problem/J) | Unrated |  | [Code](Codeforces/729595_J_Frequency_of_Element____X.cpp) |
+| [729595I - Largest Element <= X](https://codeforces.com/gym/729595/problem/I) | Unrated |  | [Code](Codeforces/729595_I_Largest_Element____X.cpp) |
+| [729595H - Smallest Element >= X](https://codeforces.com/gym/729595/problem/H) | Unrated |  | [Code](Codeforces/729595_H_Smallest_Element____X.cpp) |
 | [729595G - Last True](https://codeforces.com/gym/729595/problem/G) | Unrated |  | [Code](Codeforces/729595_G_Last_True.cpp) |
 | [729595F - First True](https://codeforces.com/gym/729595/problem/F) | Unrated |  | [Code](Codeforces/729595_F_First_True.cpp) |
 | [729595E - Frequency of Element](https://codeforces.com/gym/729595/problem/E) | Unrated |  | [Code](Codeforces/729595_E_Frequency_of_Element.cpp) |
