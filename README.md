@@ -4,31 +4,37 @@
 
 | Unique problems solved | Accepted submissions | Active days (365d) | Current streak |
 | :---: | :---: | :---: | :---: |
-| 48 | 49 | 14 | 0 days |
+| 54 | 55 | 15 | 1 days |
 
 <p align="center"><img src="assets/codeforces-activity.svg" alt="Codeforces accepted-submission activity heatmap" width="100%"></p>
 
 <p align="center"><img src="assets/codeforces-stats.svg" alt="Solved problems by rating and tag" width="100%"></p>
 
-**Languages:** C++23 (GCC 14-64, msys2) (26), Python 3 (19), PyPy 3-64 (3)
+**Languages:** C++23 (GCC 14-64, msys2) (32), Python 3 (19), PyPy 3-64 (3)
 
 ## Recent solves
 
 | Problem | Rating | Tags | Solution |
 | :--- | :---: | :--- | :---: |
+| [729595F - First True](https://codeforces.com/gym/729595/problem/F) | Unrated |  | [Code](Codeforces/729595_F_First_True.cpp) |
+| [729595E - Frequency of Element](https://codeforces.com/gym/729595/problem/E) | Unrated |  | [Code](Codeforces/729595_E_Frequency_of_Element.cpp) |
+| [729595D - First and Last Occurence](https://codeforces.com/gym/729595/problem/D) | Unrated |  | [Code](Codeforces/729595_D_First_and_Last_Occurence.cpp) |
+| [729595C - Binary Search (Strings)](https://codeforces.com/gym/729595/problem/C) | Unrated |  | [Code](Codeforces/729595_C_Binary_Search__Strings_.cpp) |
+| [729595B - Search Queries - II](https://codeforces.com/gym/729595/problem/B) | Unrated |  | [Code](Codeforces/729595_B_Search_Queries_-_II.cpp) |
+| [729595A - Search Queries](https://codeforces.com/gym/729595/problem/A) | Unrated |  | [Code](Codeforces/729595_A_Search_Queries.cpp) |
 | [698784D - Maximum Balanced Window](https://codeforces.com/gym/698784/problem/D) | Unrated |  | [Code](Codeforces/698784_D_Maximum_Balanced_Window.cpp) |
 | [698784E - Subarray with Most Primes](https://codeforces.com/gym/698784/problem/E) | Unrated |  | [Code](Codeforces/698784_E_Subarray_with_Most_Primes.cpp) |
-| [698784F - Count Good Numbers](https://codeforces.com/gym/698784/problem/F) | Unrated |  | [Code](Codeforces/698784_F_Count_Good_Numbers.cpp) |
-| [698784G - Count Number of Distinct Integers](https://codeforces.com/gym/698784/problem/G) | Unrated |  | [Code](Codeforces/698784_G_Count_Number_of_Distinct_Integers.cpp) |
-| [698784C - Good Subarrays](https://codeforces.com/gym/698784/problem/C) | Unrated |  | [Code](Codeforces/698784_C_Good_Subarrays.cpp) |
-| [698784B - Count Vowels](https://codeforces.com/gym/698784/problem/B) | Unrated |  | [Code](Codeforces/698784_B_Count_Vowels.cpp) |
-| [698784A - Max Subarray Sum of Size K](https://codeforces.com/gym/698784/problem/A) | Unrated |  | [Code](Codeforces/698784_A_Max_Subarray_Sum_of_Size_K.cpp) |
-| [728252L - Odd Occurence Queries](https://codeforces.com/gym/728252/problem/L) | Unrated |  | [Code](Codeforces/728252_L_Odd_Occurence_Queries.cpp) |
 
-<details><summary>Browse all 48 solved problems</summary>
+<details><summary>Browse all 54 solved problems</summary>
 
 | Problem | Rating | Tags | Solution |
 | :--- | :---: | :--- | :---: |
+| [729595F - First True](https://codeforces.com/gym/729595/problem/F) | Unrated |  | [Code](Codeforces/729595_F_First_True.cpp) |
+| [729595E - Frequency of Element](https://codeforces.com/gym/729595/problem/E) | Unrated |  | [Code](Codeforces/729595_E_Frequency_of_Element.cpp) |
+| [729595D - First and Last Occurence](https://codeforces.com/gym/729595/problem/D) | Unrated |  | [Code](Codeforces/729595_D_First_and_Last_Occurence.cpp) |
+| [729595C - Binary Search (Strings)](https://codeforces.com/gym/729595/problem/C) | Unrated |  | [Code](Codeforces/729595_C_Binary_Search__Strings_.cpp) |
+| [729595B - Search Queries - II](https://codeforces.com/gym/729595/problem/B) | Unrated |  | [Code](Codeforces/729595_B_Search_Queries_-_II.cpp) |
+| [729595A - Search Queries](https://codeforces.com/gym/729595/problem/A) | Unrated |  | [Code](Codeforces/729595_A_Search_Queries.cpp) |
 | [698784D - Maximum Balanced Window](https://codeforces.com/gym/698784/problem/D) | Unrated |  | [Code](Codeforces/698784_D_Maximum_Balanced_Window.cpp) |
 | [698784E - Subarray with Most Primes](https://codeforces.com/gym/698784/problem/E) | Unrated |  | [Code](Codeforces/698784_E_Subarray_with_Most_Primes.cpp) |
 | [698784F - Count Good Numbers](https://codeforces.com/gym/698784/problem/F) | Unrated |  | [Code](Codeforces/698784_F_Count_Good_Numbers.cpp) |
