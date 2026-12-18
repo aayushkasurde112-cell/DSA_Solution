@@ -6,10 +6,6 @@
 | :---: | :---: | :---: | :---: |
 | 54 | 55 | 15 | 1 days |
 
-<p align="center"><img src="assets/codeforces-activity.svg" alt="Codeforces accepted-submission activity heatmap" width="100%"></p>
-
-<p align="center"><img src="assets/codeforces-stats.svg" alt="Solved problems by rating and tag" width="100%"></p>
-
 **Languages:** C++23 (GCC 14-64, msys2) (32), Python 3 (19), PyPy 3-64 (3)
 
 ## Recent solves
