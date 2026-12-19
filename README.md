@@ -4,7 +4,7 @@
 
 | Unique problems solved | Accepted submissions | Active days (365d) | Current streak |
 | :---: | :---: | :---: | :---: |
-| 59 | 60 | 15 | 1 days |
+| 59 | 60 | 15 | 0 days |
 
 <p align="center"><img src="assets/codeforces-activity.svg" alt="Codeforces accepted-submission activity heatmap" width="100%"></p>
 
