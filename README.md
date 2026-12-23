@@ -4,18 +4,19 @@
 
 | Unique problems solved | Accepted submissions | Active days (365d) | Current streak |
 | :---: | :---: | :---: | :---: |
-| 60 | 61 | 16 | 1 days |
+| 61 | 62 | 17 | 2 days |
 
 <p align="center"><img src="assets/codeforces-activity.svg" alt="Codeforces accepted-submission activity heatmap" width="100%"></p>
 
 <p align="center"><img src="assets/codeforces-stats.svg" alt="Solved problems by rating and tag" width="100%"></p>
 
-**Languages:** C++23 (GCC 14-64, msys2) (38), Python 3 (19), PyPy 3-64 (3)
+**Languages:** C++23 (GCC 14-64, msys2) (39), Python 3 (19), PyPy 3-64 (3)
 
 ## Recent solves
 
 | Problem | Rating | Tags | Solution |
 | :--- | :---: | :--- | :---: |
+| [730116B - Ship Packages Within D Days](https://codeforces.com/gym/730116/problem/B) | Unrated |  | [Code](Codeforces/730116_B_Ship_Packages_Within_D_Days.cpp) |
 | [730116A - Integer Square Root](https://codeforces.com/gym/730116/problem/A) | Unrated |  | [Code](Codeforces/730116_A_Integer_Square_Root.cpp) |
 | [729595K - Frequency of Element b/w X and Y](https://codeforces.com/gym/729595/problem/K) | Unrated |  | [Code](Codeforces/729595_K_Frequency_of_Element_b_w_X_and_Y.cpp) |
 | [729595J - Frequency of Element >= X](https://codeforces.com/gym/729595/problem/J) | Unrated |  | [Code](Codeforces/729595_J_Frequency_of_Element____X.cpp) |
@@ -23,12 +24,12 @@
 | [729595H - Smallest Element >= X](https://codeforces.com/gym/729595/problem/H) | Unrated |  | [Code](Codeforces/729595_H_Smallest_Element____X.cpp) |
 | [729595G - Last True](https://codeforces.com/gym/729595/problem/G) | Unrated |  | [Code](Codeforces/729595_G_Last_True.cpp) |
 | [729595F - First True](https://codeforces.com/gym/729595/problem/F) | Unrated |  | [Code](Codeforces/729595_F_First_True.cpp) |
-| [729595E - Frequency of Element](https://codeforces.com/gym/729595/problem/E) | Unrated |  | [Code](Codeforces/729595_E_Frequency_of_Element.cpp) |
 
-<details><summary>Browse all 60 solved problems</summary>
+<details><summary>Browse all 61 solved problems</summary>
 
 | Problem | Rating | Tags | Solution |
 | :--- | :---: | :--- | :---: |
+| [730116B - Ship Packages Within D Days](https://codeforces.com/gym/730116/problem/B) | Unrated |  | [Code](Codeforces/730116_B_Ship_Packages_Within_D_Days.cpp) |
 | [730116A - Integer Square Root](https://codeforces.com/gym/730116/problem/A) | Unrated |  | [Code](Codeforces/730116_A_Integer_Square_Root.cpp) |
 | [729595K - Frequency of Element b/w X and Y](https://codeforces.com/gym/729595/problem/K) | Unrated |  | [Code](Codeforces/729595_K_Frequency_of_Element_b_w_X_and_Y.cpp) |
 | [729595J - Frequency of Element >= X](https://codeforces.com/gym/729595/problem/J) | Unrated |  | [Code](Codeforces/729595_J_Frequency_of_Element____X.cpp) |
